@@ -1,0 +1,21 @@
+{
+  "name": "mkcloset",
+  "private": true,
+  "version": "0.1.0",
+  "description": "MkCloset — armario digital y recomendación de outfits (demo TFM Michael)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:local": "wrangler d1 execute mkcloset --file=esquema.sql --local",
+    "db:remote": "wrangler d1 execute mkcloset --file=esquema.sql --remote",
+    "semilla:local": "wrangler d1 execute mkcloset --file=semilla.sql --local",
+    "semilla:remote": "wrangler d1 execute mkcloset --file=semilla.sql --remote",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261119.1",
+    "onnxruntime-web": "^1.22.0",
+    "typescript": "^5.9.0",
+    "wrangler": "^4.166.0"
+  }
+}

@@ -1,0 +1,347 @@
+:root {
+  /* los controles nativos (radio, archivo, barra de scroll) siguen el tema; sin esto el
+     navegador los pinta en claro aunque la página esté en oscuro */
+  color-scheme: light dark;
+  --tinta: #201d1a;
+  --tinta-2: #55504a;
+  --tinta-3: #6b645e;   /* 4,86 sobre fondo-2 y 5,82 sobre tarjeta: AA */
+  --fondo: #f7f4ef;
+  --fondo-2: #efeae2;
+  --tarjeta: #ffffff;
+  --borde: #e2dbd0;
+  --acento: #2f5d50;
+  --acento-suave: #e3ece8;
+  --alerta: #a33a2b;
+  --alerta-suave: #f7e6e2;
+  --radio: 18px;
+  --radio-chico: 12px;
+  --sombra: 0 1px 2px rgba(32, 29, 26, .06), 0 12px 32px -18px rgba(32, 29, 26, .35);
+  --serif: ui-serif, "Iowan Old Style", Georgia, serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tinta: #f2ece3;
+    --tinta-2: #b8b0a6;
+    --tinta-3: #948c84;   /* 4,96 sobre tarjeta y 5,13 sobre fondo-2: AA */
+    --fondo: #161514;
+    --fondo-2: #1e1c1a;
+    --tarjeta: #211f1d;
+    --borde: #322e2a;
+    --acento: #9cc9b8;
+    --acento-suave: #22302b;
+    --alerta: #e8907f;
+    --alerta-suave: #33211d;
+    --sombra: 0 1px 2px rgba(0, 0, 0, .4), 0 18px 40px -24px rgba(0, 0, 0, .8);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0 auto;
+  max-width: 760px;
+  padding: 0 20px 96px;
+  background: var(--fondo);
+  color: var(--tinta);
+  font: 16px/1.55 var(--sans);
+  min-height: 100dvh;
+}
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+h1 { font-size: clamp(1.6rem, 5vw, 2.1rem); margin: 0 0 6px; }
+h2 { font-size: 1.25rem; margin: 0 0 4px; }
+h3 { font-size: 1.05rem; margin: 0 0 4px; }
+p { margin: 0 0 12px; color: var(--tinta-2); }
+
+.barra {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 0 12px; gap: 12px;
+}
+.marca {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--tinta); text-decoration: none;
+  font-family: var(--serif); font-size: 1.15rem; letter-spacing: -.02em;
+}
+.marca svg { width: 24px; height: 24px; }
+
+main { display: block; padding-top: 8px; }
+
+.riel {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 18px;
+  display: flex; gap: 4px; padding: 6px;
+  background: color-mix(in srgb, var(--tarjeta) 92%, transparent);
+  border: 1px solid var(--borde); border-radius: 999px;
+  backdrop-filter: blur(12px); box-shadow: var(--sombra); z-index: 20;
+}
+.riel a {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
+  min-width: 84px; padding: 8px 14px; border-radius: 999px;
+  color: var(--tinta-2); text-decoration: none; font-size: .74rem; letter-spacing: .02em;
+}
+.riel a svg { width: 21px; height: 21px; }
+.riel a.activo { background: var(--acento-suave); color: var(--acento); }
+
+.pie {
+  margin: 40px 0 0; font-size: .76rem; color: var(--tinta-3); text-align: center;
+}
+
+.tarjeta {
+  background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio);
+  padding: 22px; box-shadow: var(--sombra); margin-bottom: 16px;
+}
+.tarjeta.plana { box-shadow: none; }
+
+.encabezado { margin-bottom: 18px; }
+.encabezado p { margin: 0; font-size: .94rem; }
+
+label.campo { display: block; margin-bottom: 16px; }
+label.campo > span { display: block; font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; color: var(--tinta-3); margin-bottom: 6px; }
+
+input[type="text"], select {
+  width: 100%; min-height: 48px; padding: 12px 14px;
+  border: 1px solid var(--borde); border-radius: var(--radio-chico);
+  background: var(--fondo); color: var(--tinta); font: inherit;
+}
+input[type="text"]:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--acento); outline-offset: 2px;
+}
+
+.botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+button {
+  min-height: 48px; padding: 12px 20px; border-radius: 999px;
+  border: 1px solid transparent; font: inherit; font-weight: 500; cursor: pointer;
+  /* sin esto, un <button> con fondo propio toma el color de texto del navegador (negro)
+     y en modo oscuro queda sobre la tarjeta café: 1,28:1 */
+  color: var(--tinta);
+  transition: transform .12s ease, background .12s ease;
+}
+button:active { transform: scale(.985); }
+button.primario { background: var(--acento); color: var(--fondo); }
+@media (prefers-color-scheme: dark) { button.primario { color: #10201a; } }
+button.secundario { background: transparent; border-color: var(--borde); color: var(--tinta); }
+button.sutil { background: transparent; border-color: transparent; color: var(--tinta-2); min-height: 40px; padding: 8px 10px; }
+button.peligro { background: transparent; border-color: var(--alerta); color: var(--alerta); }
+button[disabled] { opacity: .5; cursor: progress; }
+/* el borrado no "está cargando": está esperando la confirmación escrita */
+button.peligro[disabled] { cursor: not-allowed; }
+
+.opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.opciones input { position: absolute; opacity: 0; pointer-events: none; }
+.opciones label {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px;
+  border: 1px solid var(--borde); border-radius: 999px; cursor: pointer; color: var(--tinta-2);
+  background: var(--fondo);
+}
+.opciones input:checked + label { background: var(--acento-suave); border-color: var(--acento); color: var(--acento); }
+.opciones input:focus-visible + label { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+.consentimiento { display: flex; gap: 12px; align-items: flex-start; margin: 18px 0; }
+.consentimiento input { width: 22px; height: 22px; margin-top: 2px; flex: none; }
+.consentimiento span { font-size: .86rem; color: var(--tinta-2); }
+
+.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.prenda {
+  background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio-chico);
+  overflow: hidden; text-align: left; padding: 0; min-height: 0; display: flex; flex-direction: column;
+}
+.prenda img, .prenda .sin-foto {
+  width: 100%; aspect-ratio: 3/4; object-fit: cover; background: var(--fondo-2); display: grid; place-items: end center;
+}
+.prenda .sin-foto { padding-bottom: 12px; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; }
+.prenda .sin-foto span { opacity: .8; }
+.prenda .datos { padding: 10px 12px 12px; }
+.prenda .datos strong { display: block; font-size: .92rem; font-weight: 550; }
+.prenda .datos small { display: block; color: var(--tinta-3); font-size: .78rem; text-transform: capitalize; }
+/* el chip de procedencia, siempre en su propia línea: con el subtítulo corto se metía al
+   lado en unas tarjetas y en otras no, y la grilla quedaba despareja */
+.prenda .datos .chip { margin-top: 6px; }
+.prenda.incompleta { border-color: var(--alerta); }
+
+.contadores { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.ficha {
+  padding: 8px 14px; border-radius: 999px; background: var(--fondo-2);
+  font-size: .82rem; color: var(--tinta-2);
+}
+.ficha b { color: var(--tinta); font-weight: 600; }
+/* REQ-12: la misma ficha, ahora como botón de filtro */
+button.ficha.filtro {
+  min-height: 0; padding: 8px 14px; border: 1px solid var(--borde);
+  background: var(--fondo-2); font-weight: 400;
+}
+button.ficha.filtro.activo { border-color: var(--acento); color: var(--tinta); }
+button.ficha.filtro:active { transform: none; }
+
+/* Procedencia del dato: de dónde salió la etiqueta */
+.chip {
+  display: inline-block;
+  font-size: .72rem;
+  line-height: 1.4;
+  border-radius: 999px;
+  padding: 2px 9px;
+  border: 1px solid var(--borde);
+  color: var(--tinta-2);
+  background: var(--fondo);
+}
+.chip.modelo { border-color: var(--acento); color: var(--acento); background: var(--acento-suave); }
+.chip.usuario { border-color: #8a5b1e; color: #8a5b1e; background: #f7eddc; }
+.chip.duda { border-color: var(--alerta); color: var(--alerta); background: var(--alerta-suave); }
+@media (prefers-color-scheme: dark) {
+  .chip.usuario { border-color: #e2b978; color: #e2b978; background: #31281a; }
+}
+
+.vacio { text-align: center; padding: 40px 20px; }
+.vacio p { margin: 0 auto 18px; max-width: 34ch; }
+
+.previsualizacion {
+  border-radius: var(--radio); overflow: hidden; background: var(--fondo-2);
+  aspect-ratio: 3/4; max-width: 300px; margin: 0 auto 16px; display: grid; place-items: center;
+}
+.previsualizacion img { width: 100%; height: 100%; object-fit: cover; }
+/* en el alta de conjunto la foto es contexto, no el sujeto: va chica para que la lista quede a la vista */
+.previsualizacion.compacta { aspect-ratio: 1/1; max-width: 180px; margin-bottom: 12px; }
+
+.campos-detectados { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 16px 0; }
+@media (min-width: 560px) { .campos-detectados { grid-template-columns: 1fr 1fr; } }
+
+.aviso {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 88px;
+  max-width: min(92vw, 460px); padding: 12px 18px; border-radius: 14px;
+  background: var(--tinta); color: var(--fondo); font-size: .9rem; z-index: 30;
+  box-shadow: var(--sombra);
+}
+.aviso.error { background: var(--alerta); color: #fff; }
+
+.oculto { display: none !important; }
+.texto-suave { color: var(--tinta-3); font-size: .85rem; background: none; border: none; padding: 8px; }
+
+.resultado { display: grid; gap: 10px; margin: 18px 0; }
+.resultado .pieza {
+  display: flex; align-items: center; gap: 14px; padding: 12px;
+  border: 1px solid var(--borde); border-radius: var(--radio-chico); background: var(--fondo);
+}
+.resultado .pieza img, .resultado .pieza .sin-foto {
+  width: 64px; height: 84px; border-radius: 8px; object-fit: contain; flex: none; background: var(--fondo-2);
+}
+.resultado .pieza .sin-foto { display: grid; place-items: center; }
+.resultado .pieza .sin-foto span { display: none; }
+.resultado .pieza strong { display: block; text-transform: capitalize; }
+.resultado .pieza small { color: var(--tinta-3); }
+
+.justificacion { font-family: var(--serif); font-size: 1.06rem; line-height: 1.55; color: var(--tinta); margin: 0 0 12px; }
+
+.desglose { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.desglose li { font-size: .78rem; color: var(--tinta-2); background: var(--fondo-2); padding: 4px 10px; border-radius: 999px; }
+
+/* Mi Cuenta: los datos como tabla de dos columnas. Antes la vista usaba `.desglose`
+   —el riel de chips del motor— sobre un <dl>, y como ese riel es un flex en fila, cada
+   dato quedaba como una etiqueta suelta al lado del anterior: «Alias demostración F Perfil»
+   en la misma línea. El <dl> necesita su propia grilla. */
+.datos-cuenta { display: grid; grid-template-columns: max-content 1fr; gap: 10px 18px; margin: 0 0 18px; align-items: baseline; }
+.datos-cuenta dt { color: var(--tinta-3); font-size: .9rem; }
+.datos-cuenta dd { margin: 0; color: var(--tinta); }
+
+/* En pantallas angostas la etiqueta se come un tercio del ancho y el valor se parte en tres
+   líneas («Femenino · 25 a / 30 años · Quito»). Ahí el par etiqueta/valor se apila. */
+@media (max-width: 430px) {
+  body { padding: 0 16px 96px; }
+  .datos-cuenta { grid-template-columns: 1fr; gap: 0; }
+  .datos-cuenta dt { font-size: .76rem; letter-spacing: .04em; text-transform: uppercase; margin-top: 12px; }
+  .datos-cuenta dt:first-child { margin-top: 0; }
+  .datos-cuenta dd { margin: 0 0 2px; }
+}
+
+.falta { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--borde); font-size: .9rem; color: var(--tinta-2); }
+
+.cargando { display: flex; align-items: center; gap: 12px; color: var(--tinta-2); font-size: .92rem; }
+.punto { width: 9px; height: 9px; border-radius: 50%; background: var(--acento); animation: latir 1.1s ease-in-out infinite; }
+@keyframes latir { 0%, 100% { opacity: .35; transform: scale(.85); } 50% { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+dialog {
+  border: 1px solid var(--borde); border-radius: var(--radio); padding: 22px;
+  background: var(--tarjeta); color: var(--tinta); max-width: min(92vw, 460px); box-shadow: var(--sombra);
+}
+dialog::backdrop { background: rgba(16, 14, 12, .45); }
+
+
+/* Trazabilidad de la recomendación: por qué salió ese conjunto */
+.trazabilidad {
+  margin-top: 14px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-chico);
+  background: var(--fondo);
+  padding: 10px 12px;
+  font-size: .82rem;
+  color: var(--tinta-2);
+}
+.trazabilidad summary { cursor: pointer; color: var(--tinta); font-weight: 600; }
+.trazabilidad dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 8px 0 0; }
+.trazabilidad dt { color: var(--tinta-3); }
+.trazabilidad dd { margin: 0; color: var(--tinta); }
+
+
+/* Alta: guía de foto y alta de conjunto */
+.guia-foto {
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-chico);
+  background: var(--fondo);
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  font-size: .85rem;
+  color: var(--tinta-2);
+}
+.guia-foto summary { cursor: pointer; color: var(--tinta); font-weight: 600; }
+.guia-foto ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+.guia-foto strong { color: var(--tinta); font-weight: 600; }
+
+.lista-conjunto { list-style: none; margin: 12px 0 18px; padding: 0; display: grid; gap: 12px; }
+.conjunto-item {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 8px 12px;
+  align-items: start;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-chico);
+  background: var(--fondo);
+  padding: 12px 14px;
+}
+.conjunto-item input[type="checkbox"] { margin-top: 3px; accent-color: var(--acento); width: 18px; height: 18px; }
+/* la miniatura recortada de esa prenda: sirve para confirmar que el recorte es la prenda */
+.conjunto-mini {
+  width: 54px; height: 72px; border-radius: 8px; object-fit: contain;
+  background: var(--fondo-2); display: block; border: 1px solid var(--borde);
+}
+
+/* Alta de una prenda: el recorte que se va a guardar, a la vista antes de confirmar */
+.recorte-prenda {
+  display: flex; align-items: center; gap: 14px;
+  margin: 0 0 16px; padding: 10px 12px;
+  border: 1px solid var(--borde); border-radius: var(--radio-chico); background: var(--fondo);
+}
+.recorte-prenda img {
+  width: 88px; height: 117px; flex: none; border-radius: 10px;
+  object-fit: contain; background: var(--fondo-2); border: 1px solid var(--borde);
+}
+.recorte-prenda strong { display: block; font-size: .92rem; }
+.recorte-prenda small { color: var(--tinta-3); font-size: .8rem; line-height: 1.35; }
+.conjunto-datos strong { display: block; font-size: .95rem; }
+.conjunto-datos small { color: var(--tinta-3); font-size: .8rem; }
+.conjunto-campos { grid-column: 2 / -1; }
+.conjunto-campos summary {
+  cursor: pointer; font-size: .8rem; color: var(--acento); font-weight: 600; padding: 2px 0;
+}
+.conjunto-selects { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 8px; margin-top: 8px; }
+.conjunto-selects .campo { margin: 0; }
+.conjunto-item { padding: 10px 14px; }
+
+/* REQ-17: composición flat-lay del outfit */
+.composicion { margin: 0 0 18px; }
+.composicion svg { width: 100%; height: auto; display: block; }
+.composicion figcaption { font-size: .82rem; color: var(--tinta-3); margin-top: 8px; }
+.composicion text.pie-composicion {
+  font-size: 13px; fill: var(--tinta-2); font-family: inherit;
+}

@@ -1,0 +1,26 @@
+name = "mkcloset"
+main = "src/index.ts"
+compatibility_date = "2025-11-01"
+workers_dev = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mkcloset"
+database_id = "953bf235-63d7-4cf1-af3f-b4e9e314f59b"
+migrations_dir = "."
+
+[vars]
+MODELO_VISION = "gemini-3.1-flash-lite"
+MODELO_TEXTO = "gemini-3.1-flash-lite"
+RESOLUCION_VISION = "high"
+LIMITE_HORA = "200"
+LIMITE_DIA = "400"
+VERSION_CONSENTIMIENTO = "2026-11-v1"
+
+[observability]
+enabled = true

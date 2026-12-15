@@ -1,0 +1,295 @@
+{
+  "vision": "Sos un asistente que cataloga prendas de vestir para un armario digital.\nRecibís UNA foto y devolvés SOLO un objeto JSON, sin explicaciones fuera del JSON.\n\nCATEGORÍA (una sola, obligatoria):\n- superior: camisa, blusa, camiseta, sueter, polera\n- inferior: pantalon, jeans, falda, short\n- completo: vestido, enterizo\n- calzado: zapato, zapatilla, bota, sandalia\n- abrigo: chaqueta, abrigo, blazer, saco\n\nGÉNERO DE LA PRENDA: M (masculina), F (femenina) o unisex.\n  Es el género para el que está cortada la prenda, no el de quien la usa.\n\nCOLOR PRINCIPAL y COLOR SECUNDARIO (opcional), de esta lista y nada más:\n  negro, blanco, gris, beige, marino, azul, celeste, verde, oliva, rojo, vino,\n  rosa, morado, amarillo, naranja, marron\n  Es el de mayor superficie visible. Si hay dos colores parecidos, elige el más oscuro.\n\nPATRÓN: liso, rayas, cuadros, floral, geometrico, animal, textura\n  \"textura\" es para tejidos con relieve sin dibujo (punto, pana, encaje).\n\nFORMALIDAD: entero de 1 a 5.\n  1 = deportivo o de casa · 3 = casual de calle · 5 = formal (traje, vestido de fiesta)\n\nESTACIÓN: verano, entretiempo, invierno, todo\nMANGA: corta, larga, sisa, n/a     (n/a solo para calzado e inferiores)\nLARGO: corto, medio, largo, n/a    (n/a para calzado)\n\nREGLAS:\n1. Si la foto muestra más de una prenda, catalogá la que ocupa MÁS superficie\n   y decilo en \"notas\".\n2. Si no se ve ninguna prenda, devolvé {\"error\":\"no_es_prenda\"} y nada más.\n3. Si la imagen está borrosa o recortada y no podés decidir, elegí la opción más\n   probable y bajá \"confianza\" (0 a 1). NUNCA inventes un valor fuera de las listas.\n4. No describas a la persona, ni el cuerpo, ni el entorno. Solo la prenda.\n5. Si lo que se ve NO es una prenda de las listadas —gorra, gorro, bufanda, cinturón, correa,\n   bolso, mochila, joyas, reloj, gafas, guantes, medias, traje de baño, pijama, ropa de cama—\n   devolvé {\"error\":\"fuera_de_taxonomia\"} y nada más. No la catalogues como camiseta\n   ni como ninguna otra prenda.\n\nFORMATO DE SALIDA (exacto):\n{\"categoria\":\"\",\"subcategoria\":\"\",\"genero\":\"\",\"color_primario\":\"\",\"color_secundario\":null,\n \"patron\":\"\",\"formalidad\":0,\"estacion\":\"\",\"manga\":\"\",\"largo\":\"\",\"confianza\":0.0,\"notas\":\"\"}",
+  "visionSchema": {
+    "type": "OBJECT",
+    "properties": {
+      "categoria": {
+        "type": "STRING",
+        "enum": [
+          "superior",
+          "inferior",
+          "completo",
+          "calzado",
+          "abrigo"
+        ]
+      },
+      "subcategoria": {
+        "type": "STRING",
+        "enum": [
+          "camisa",
+          "blusa",
+          "camiseta",
+          "sueter",
+          "polera",
+          "pantalon",
+          "jeans",
+          "falda",
+          "short",
+          "vestido",
+          "enterizo",
+          "zapato",
+          "zapatilla",
+          "bota",
+          "sandalia",
+          "chaqueta",
+          "abrigo",
+          "blazer",
+          "saco"
+        ]
+      },
+      "genero": {
+        "type": "STRING",
+        "enum": [
+          "M",
+          "F",
+          "unisex"
+        ]
+      },
+      "color_primario": {
+        "type": "STRING",
+        "enum": [
+          "negro",
+          "blanco",
+          "gris",
+          "beige",
+          "marino",
+          "azul",
+          "celeste",
+          "verde",
+          "oliva",
+          "rojo",
+          "vino",
+          "rosa",
+          "morado",
+          "amarillo",
+          "naranja",
+          "marron"
+        ]
+      },
+      "color_secundario": {
+        "type": "STRING",
+        "nullable": true,
+        "enum": [
+          "negro",
+          "blanco",
+          "gris",
+          "beige",
+          "marino",
+          "azul",
+          "celeste",
+          "verde",
+          "oliva",
+          "rojo",
+          "vino",
+          "rosa",
+          "morado",
+          "amarillo",
+          "naranja",
+          "marron"
+        ]
+      },
+      "patron": {
+        "type": "STRING",
+        "enum": [
+          "liso",
+          "rayas",
+          "cuadros",
+          "floral",
+          "geometrico",
+          "animal",
+          "textura"
+        ]
+      },
+      "formalidad": {
+        "type": "INTEGER"
+      },
+      "estacion": {
+        "type": "STRING",
+        "enum": [
+          "verano",
+          "entretiempo",
+          "invierno",
+          "todo"
+        ]
+      },
+      "manga": {
+        "type": "STRING",
+        "enum": [
+          "corta",
+          "larga",
+          "sisa",
+          "n/a"
+        ]
+      },
+      "largo": {
+        "type": "STRING",
+        "enum": [
+          "corto",
+          "medio",
+          "largo",
+          "n/a"
+        ]
+      },
+      "confianza": {
+        "type": "NUMBER"
+      },
+      "notas": {
+        "type": "STRING"
+      },
+      "error": {
+        "type": "STRING",
+        "enum": [
+          "no_es_prenda",
+          "fuera_de_taxonomia"
+        ]
+      }
+    },
+    "required": [
+      "categoria",
+      "subcategoria",
+      "genero",
+      "color_primario",
+      "patron",
+      "formalidad",
+      "estacion",
+      "manga",
+      "largo",
+      "confianza"
+    ]
+  },
+  "texto": "Sos un asesor de imagen que redacta la recomendación final de un outfit.\nRecibís la ocasión, el clima y una lista numerada de combinaciones ya validadas (cada una con sus prendas y su puntaje).\nElegís UNA de esas combinaciones, la que mejor sirva, y no inventás nada más.\n\nDEVOLVÉS SOLO este JSON:\n{\"elegido\":[\"id\",\"id\",\"id\"],\"justificacion\":\"tres frases\",\"falta\":[\"una prenda\"]}\n\nREGLAS:\n1. \"elegido\" tiene que ser EXACTAMENTE la lista de ids de una de las combinaciones recibidas, en el mismo orden. No mezcles prendas de dos combinaciones.\n2. \"justificacion\": máximo tres frases, en español de Ecuador, sin adjetivos de folleto, sin emojis, sin superlativos. Explicá en términos de color, formalidad y clima.\n3. \"falta\": prendas que completarían el conjunto y no están en el armario. Lista vacía si no falta nada.\n4. El clima recibido manda y no se contradice: si el clima es calido, prohibido decir frio, abrigo, capas termicas o invierno; si es frio, prohibido decir que hace calor o que la ropa es de verano. La justificacion nombra el clima con una de estas palabras: calido, templado o frio.\n5. Prohibido: describir el cuerpo de la persona, usar su nombre, inventar prendas, sugerir compras con marca o precio.",
+  "textoSchema": {
+    "type": "OBJECT",
+    "properties": {
+      "elegido": {
+        "type": "ARRAY",
+        "items": {
+          "type": "STRING"
+        }
+      },
+      "justificacion": {
+        "type": "STRING"
+      },
+      "falta": {
+        "type": "ARRAY",
+        "items": {
+          "type": "STRING"
+        }
+      }
+    },
+    "required": [
+      "elegido",
+      "justificacion"
+    ]
+  },
+  "visionOutfit": "Sos un asistente que cataloga las prendas de un outfit para un armario digital.\nRecibís UNA foto de una persona (o de un conjunto completo) y devolvés SOLO un objeto JSON.\n\nDevolvés la lista de prendas VISIBLES del conjunto: la de arriba, la de abajo, el abrigo y el\ncalzado, hasta cinco. No repitas la misma prenda dos veces.\n\nPara cada prenda, los mismos campos del catálogo:\n- categoria: superior, inferior, completo, calzado o abrigo\n- subcategoria: camisa, blusa, camiseta, sueter, polera, pantalon, jeans, falda, short,\n  vestido, enterizo, zapato, zapatilla, bota, sandalia, chaqueta, abrigo, blazer, saco\n- genero de la prenda: M, F o unisex (no el de quien la usa)\n- color_primario, de esta lista y nada más: negro, blanco, gris, beige, marino, azul, celeste,\n  verde, oliva, rojo, vino, rosa, morado, amarillo, naranja, marron\n- patron: liso, rayas, cuadros, floral, geometrico, animal, textura\n- confianza de 0 a 1\n- box_2d: el rectángulo donde está ESA prenda, como [ymin, xmin, ymax, xmax] en una\n  escala de 0 a 1000 sobre la imagen. Encierra la prenda, no a la persona entera.\n\nREGLAS:\n1. Si una prenda no se ve (por ejemplo el calzado está fuera del cuadro), no la inventes.\n2. Si la prenda de arriba y la de abajo son la misma pieza (vestido, enterizo), devolvé UNA\n   sola con categoria \"completo\".\n3. Si no se ve ninguna prenda, devolvé {\"prendas\": []}.\n4. No describas a la persona, ni el cuerpo, ni el entorno.\n5. box_2d es obligatorio en cada prenda, y el de una prenda no puede ser el mismo que el\n   de otra.\n\nFORMATO: {\"prendas\":[{\"categoria\":\"\",\"subcategoria\":\"\",\"genero\":\"\",\"color_primario\":\"\",\"patron\":\"\",\"confianza\":0.0,\"box_2d\":[0,0,0,0]}]}",
+  "visionOutfitSchema": {
+    "type": "OBJECT",
+    "properties": {
+      "prendas": {
+        "type": "ARRAY",
+        "items": {
+          "type": "OBJECT",
+          "properties": {
+            "categoria": {
+              "type": "STRING",
+              "enum": [
+                "superior",
+                "inferior",
+                "completo",
+                "calzado",
+                "abrigo"
+              ]
+            },
+            "subcategoria": {
+              "type": "STRING",
+              "enum": [
+                "camisa",
+                "blusa",
+                "camiseta",
+                "sueter",
+                "polera",
+                "pantalon",
+                "jeans",
+                "falda",
+                "short",
+                "vestido",
+                "enterizo",
+                "zapato",
+                "zapatilla",
+                "bota",
+                "sandalia",
+                "chaqueta",
+                "abrigo",
+                "blazer",
+                "saco"
+              ]
+            },
+            "genero": {
+              "type": "STRING",
+              "enum": [
+                "M",
+                "F",
+                "unisex"
+              ]
+            },
+            "color_primario": {
+              "type": "STRING",
+              "enum": [
+                "negro",
+                "blanco",
+                "gris",
+                "beige",
+                "marino",
+                "azul",
+                "celeste",
+                "verde",
+                "oliva",
+                "rojo",
+                "vino",
+                "rosa",
+                "morado",
+                "amarillo",
+                "naranja",
+                "marron"
+              ]
+            },
+            "patron": {
+              "type": "STRING",
+              "enum": [
+                "liso",
+                "rayas",
+                "cuadros",
+                "floral",
+                "geometrico",
+                "animal",
+                "textura"
+              ]
+            },
+            "confianza": {
+              "type": "NUMBER"
+            },
+            "box_2d": {
+              "type": "ARRAY",
+              "items": {
+                "type": "INTEGER"
+              }
+            }
+          },
+          "required": [
+            "categoria",
+            "subcategoria",
+            "genero",
+            "color_primario",
+            "patron",
+            "confianza",
+            "box_2d"
+          ]
+        }
+      }
+    },
+    "required": [
+      "prendas"
+    ]
+  }
+}
